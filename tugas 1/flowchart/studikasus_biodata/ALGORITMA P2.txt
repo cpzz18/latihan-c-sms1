@@ -1,0 +1,144 @@
+ALGORITMA
+============
+
+=>urutan/tahap yang digunakan untuk menyelesaikan suatu masalah
+
+penyajian Algoritma ada 2 yaitu:
+1. secara deskritif: urutan penyelesaian masalah yang disajikan dengan menggunakan Bahasa sehari-hari.
+2. secara pseudecode: urutan penyelesaian masalah yang disajikan dengan menggunakan symbol.
+
+contoh:
+
+Menghitung luas persegi.
+
+input => Proses => output
+
+=> Deskriptif
+1. Mulai
+2. Masukkan Panjang persegi
+3. Masukkan Lebar persegi
+4. hitung luas persegi sama dengan Panjang dikali lebar
+5. tampilkan luas persegi
+6. Selesai.
+
+=>Pseudecode
+1. Mulai
+2. input Panjang
+3. input Lebar
+4. luas->/= panjang*lebar
+5. luas persegi
+6. Selesai
+
+
+flowchart
+=========
+=>bagan alir data yang digunakan untuk memecahkan masalah.
+
+Program
+=======
+Pemrograman dibagi menjadi 2 yaitu
+1. Terstruktur
+	+> terdiri dari prosedur dan fungsi (function)
+	+> apabila terjadi error akan berpengaruh ke script yang lain
+2. Pemrograman Berorientasi Objek
+	+> terdiri dari objek dan kelas
+	+> apabila terjadi error maka tidak berpengaruh yang lain hanya pada kelas tersebut
+
+C++
+====
+
+bentuk  umumnya
+
+#include (: untuk memanggil file header )<file_header> (tempat penyimpan perintah-perintah dalam bahasa C++)
+
+(fungsi Utama) int main() => harus ada dalam setiap program 
+
+{=> Mulai
+	statement; sebuah perintah yang digunakan menampilkan sesuatu, setiap perintah harus diakhir tanda (;)
+}=> selesai
+
+perintah yang digunakan untuk menampilan dalam bhs C++ ada 2 yaitu
+1. printf => stdio.h
+2. cout => iostream
+
+contoh:
+
+#include <stdio.h>
+
+main()
+{
+	printf("Saya senang belajar bahasa Pemrograman C++");
+}
+
+Deklarasi
+=========
+=> berfungsi untuk mengenalkan variabel dan tipe data yang akan digunakan
+
+Variabel
+=======
+=> merupakan suatu nama yang digunakan untuk menampung suatu data
+
+syarat nama variable:
+1. tidak boleh ada spasi
+2. tidak boleh diawali dengan angka
+3. tidak boleh diawali dengan symbol atau karakter
+
+tipedata
+========
+=> suatu data yang harus diinputkan oleh user 
+
+1. karakater /character => char 
+	=> angka bulat yang tidak dilakukan operasi aritmatika
+	=> huruf => lebih dari satu huruf maka harus diapit dengan tanda petik ganda " ". => %s
+	=> karakter => 1 karakter  diapit dengan tanda petik tunggal ' '. => %c
+2. integer (int): angka bulat => %i atau %d
+3. Float /double : angka pecahan => %f
+
+contoh Deklarasi
+================
+ tipedata nama_variabel;
+
+int Panjang;
+
+#include <stdio.h>
+
+main()
+{
+	int Panjang;
+	int lebar,luas;
+printf("Masukkan Panjang persegi:");
+scanf("%d",&Panjang);
+printf("Masukkan lebar persegi:");
+scanf("%d",&lebar);
+luas=Panjang * lebar;
+printf("Tampilkan Luas persegi :%d ",luas);
+}
+
+#include <iostream>
+
+using namespace std;
+
+main()
+{
+	int p,l,luas;
+	cout<<"Masukkan Panjang persegi:";
+	cin>>p;
+	cout<<"Masukkan lebar persegi:";
+	cin>>l;
+	luas=p*l;
+	cout<<"Tampilkan Luas persegi:"<<luas;
+}
+
+
+input Biodata karyawan
+======================
+
+nik
+nama
+jenis kelamin
+ttl
+alamat
+jabatan
+status
+devisi/bagian
+

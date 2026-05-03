@@ -1,0 +1,400 @@
+PERNYATAAN KONDISI
+==================
+=>Suatu pernyataan yang digunakan dalam kondisi tertentu dimana nanti apabila suatu syarat terpenuhi maka akan mengerjakan perintah.
+
+1. IF
+	BENTUK UMUM
+	============
+
+	IF (SYARAT)
+	{
+		STATEMENT; => PERINTAH YANG DIKERJAKAN
+	}
+
+CONTOH KASUS:
+============
+ 
+seorang sales akan mendapat komisi sebesar 10000 jika bisa menjual barang seharga 100000.
+
+if(harga==100000)
+{
+	komisi=10000;
+}
+
+JAWABAN KASUS
+============
+
+#include <stdio.h>
+#include <iostream>
+
+main()
+{
+	system("color f0");
+	float harga,komisi;
+	//INPUT
+	printf("====================================\n");
+	printf("\tSELAMAT DATANG\n");
+	printf("\tINPUT DATA\n");
+	printf("====================================\n");
+	
+	printf("Masukkan Harga barang yang terjual\t:Rp.");
+	scanf("%f",&harga);
+	//PROSES
+	if(harga==100000)
+	{
+		komisi=10000;
+	}
+	system("cls");
+	//OUTPUT
+	printf("====================================\n");
+	printf("\tSELAMAT DATANG\n");
+	printf("\tOUTPUT DATA\n");
+	printf("====================================\n");
+	
+	printf("Harga barang yang terjual\t:Rp.%3.1f\n",harga);
+	printf("Komisi\t\t\t\t:Rp.%3.2f",komisi);
+}
+
+
+#include <iostream>
+
+using namespace std;
+
+main()
+{
+	system("color f0");
+	float harga,komisi;
+	
+	cout<<"================================================"<<endl;
+	cout<<"SELAMAT DATA "<<endl;
+	cout<<"INPUT DATA"<<endl;
+	cout<<"================================================"<<endl;
+	cout<<"Masukkan Harga barang yang terjual\t:Rp.";
+	cin>>harga;
+	
+	if(harga==100000)
+	{
+		komisi=10000;
+	}
+	system("cls");
+	cout<<"================================================"<<endl;
+	cout<<"SELAMAT DATA "<<endl;
+	cout<<"OUTPUT DATA"<<endl;
+	cout<<"================================================"<<endl;
+	cout<<"Harga Barang yang terjual:Rp."<<harga<<endl;
+	cout<<"Komisi:"<<komisi;
+}
+
+2. IF... ELSE...
+
+BENTUK UMUM
+============
+
+IF(KONDISI)
+{
+	STATEMENT;
+}ELSE
+{
+	STATEMENT;
+}
+
+CONTOH KASUS
+=============
+
+seorang sales akan mendapat komisi sebesar 10000 uang makan 8000,jika bisa menjual barang seharga 100000.dan jika kurang dari 100000 maka sales komisi 0 uang makan 8000.
+
+if(harga>=100000)
+{
+	komisi=10000;
+	um=8000;
+}else
+{
+	komisi=0;
+	um=8000;
+}
+
+JAWABAN KASUS
+============
+
+#include <stdio.h>
+#include <iostream>
+
+main()
+{
+	system("color f0");
+	float harga,komisi,um,total;
+	//INPUT
+	printf("====================================\n");
+	printf("\tSELAMAT DATANG\n");
+	printf("\tINPUT DATA\n");
+	printf("====================================\n");
+	
+	printf("Masukkan Harga barang yang terjual\t:Rp.");
+	scanf("%f",&harga);
+	//PROSES
+	if(harga>=100000)
+	{
+		komisi=10000;
+	}else
+	{
+		komisi=0;
+		um=8000;
+	}
+	total=komisi+um;
+	system("cls");
+	//OUTPUT
+	printf("====================================\n");
+	printf("\tSELAMAT DATANG\n");
+	printf("\tOUTPUT DATA\n");
+	printf("====================================\n");
+	
+	printf("Harga barang yang terjual\t:Rp.%3.1f\n",harga);
+	printf("Komisi\t\t\t\t:Rp.%3.2f\n",komisi);
+	printf("Uang Makan\t\t\t:Rp.%3.2f\n",um);
+	printf("Total Penghasilan\t\t:Rp.%3.2f",total);
+}
+
+#include <iostream>
+
+using namespace std;
+
+main()
+{
+	system("color f0");
+	float harga,komisi,um,total;
+	
+	cout<<"================================================"<<endl;
+	cout<<"SELAMAT DATA "<<endl;
+	cout<<"INPUT DATA"<<endl;
+	cout<<"================================================"<<endl;
+	cout<<"Masukkan Harga barang yang terjual\t:Rp.";
+	cin>>harga;
+	
+	if(harga>=100000)
+	{
+		komisi=10000;
+		um=8000;
+	}else
+	{
+		komisi=0;
+		um=8000;
+	}
+	total=komisi+um;
+	system("cls");
+	cout<<"================================================"<<endl;
+	cout<<"SELAMAT DATA "<<endl;
+	cout<<"OUTPUT DATA"<<endl;
+	cout<<"================================================"<<endl;
+	cout<<"Harga Barang yang terjual:Rp."<<harga<<endl;
+	cout<<"Komisi:"<<komisi<<endl;
+	cout<<"Uang makan:Rp."<<um<<endl;
+	cout<<"Total Penghasilan:Rp."<<total;
+	
+}
+
+
+3. IF ... ELSE IF.... ELSE... (IF MAJEMUK)
+
+BENTUK UMUM
+===========
+IF(KONDISI)
+{
+	STATEMENT;
+}ELSE IF(KONDISI)
+{
+	STATEMENT;
+}
+ELSE IF(KONDISI)
+{
+	STATEMENT;
+}
+.
+.
+.
+ELSE
+{
+	STATEMENT;
+}
+
+KASUS
+======
+
+seorang sales akan mendapat komisi sebesar 10000 uang makan 8000,jika bisa menjual barang seharga 100000.dan 
+jika kurang dari 100000 maka sales komisi 0 uang makan 8000.
+Jika total penjualan 200000 maka komisi 15000 um 8000
+jika total penjualan 300000 maka komisi 20000 um 8000
+jika total penjualan 400000 maka komisi 25000 um 8000
+jika total penjualan 500000 maka komisi 30000 um 8000
+
+JAWABAN KASUS
+==============
+if(Harga ==0 & Harga >100000)
+{
+	komisi = 0;
+	um=8000;
+}else if(Harga <=100000 & harga>200000)
+{
+	komisi = 10000;
+	um=8000;
+}
+else if(harga<=200000 || harga>300000)
+{
+	komisi =15000;
+	um=8000;
+}
+else if(harga<=300000 & harga>400000)
+{
+	komisi = 20000;
+	um=8000;
+}
+else if(harga<=400000 & harga >500000)
+{
+	komisi = 25000;
+	um=8000;
+}
+else
+{
+	komisi = 30000;
+	um=8000;
+}
+
+
+PROGRAM
+=========
+
+#include <stdio.h>
+#include <iostream>
+
+main()
+{
+	system("color f0");
+	float harga,komisi,um,total;
+	//INPUT
+	printf("====================================\n");
+	printf("\tSELAMAT DATANG\n");
+	printf("\tINPUT DATA\n");
+	printf("====================================\n");
+	
+	printf("Masukkan Harga barang yang terjual\t:Rp.");
+	scanf("%f",&harga);
+	//PROSES
+	if(harga >=0 & harga <100000)
+{
+	komisi = 0;
+	um=8000;
+}else if(harga >=100000 & harga<200000)
+{
+	komisi = 10000;
+	um=8000;
+}
+else if(harga<=200000 || harga<300000)
+{
+	komisi =15000;
+	um=8000;
+}
+else if(harga>=300000 & harga<400000)
+{
+	komisi = 20000;
+	um=8000;
+}
+else if(harga>=400000 & harga <500000)
+{
+	komisi = 25000;
+	um=8000;
+}
+else
+{
+	komisi = 30000;
+	um=8000;
+}
+
+	total=komisi+um;
+	system("cls");
+	//OUTPUT
+	printf("====================================\n");
+	printf("\tSELAMAT DATANG\n");
+	printf("\tOUTPUT DATA\n");
+	printf("====================================\n");
+	
+	printf("Harga barang yang terjual\t:Rp.%3.1f\n",harga);
+	printf("Komisi\t\t\t\t:Rp.%3.2f\n",komisi);
+	printf("Uang Makan\t\t\t:Rp.%3.2f\n",um);
+	printf("Total Penghasilan\t\t:Rp.%3.2f",total);
+}
+
+
+
+#include <iostream>
+
+using namespace std;
+
+main()
+{
+	system("color f0");
+	float harga,komisi,um,total;
+	
+	cout<<"================================================"<<endl;
+	cout<<"SELAMAT DATA "<<endl;
+	cout<<"INPUT DATA"<<endl;
+	cout<<"================================================"<<endl;
+	cout<<"Masukkan Harga barang yang terjual\t:Rp.";
+	cin>>harga;
+	
+	if(harga >=0 & harga <100000)
+{
+	komisi = 0;
+	um=8000;
+}else if(harga >=100000 & harga<200000)
+{
+	komisi = 10000;
+	um=8000;
+}
+else if(harga<=200000 || harga<300000)
+{
+	komisi =15000;
+	um=8000;
+}
+else if(harga>=300000 & harga<400000)
+{
+	komisi = 20000;
+	um=8000;
+}
+else if(harga>=400000 & harga <500000)
+{
+	komisi = 25000;
+	um=8000;
+}
+else
+{
+	komisi = 30000;
+	um=8000;
+}
+
+	total=komisi+um;
+	system("cls");
+	cout<<"================================================"<<endl;
+	cout<<"SELAMAT DATA "<<endl;
+	cout<<"OUTPUT DATA"<<endl;
+	cout<<"================================================"<<endl;
+	cout<<"Harga Barang yang terjual:Rp."<<harga<<endl;
+	cout<<"Komisi:"<<komisi<<endl;
+	cout<<"Uang makan:Rp."<<um<<endl;
+	cout<<"Total Penghasilan:Rp."<<total;
+	
+}
+
+
+
+LANJUTKAN DENGAN MENAMBAHKAN PERNYATAAN KOkaryawan/supervisor/manajer/direktur)NDISI
+1. JIKA STATUS SINGLE MAKA TUNJANGAN 0, UM 200000
+2. JIKA MENIKAH MASUKKAN JUMLAH ANAK KEMUDIAN TUNJANGAN =JUMLAH ANAK * 2.5% GAJI UM 250000
+3. GAJI POKOK JIKA 
+	KARYAWAN : Rp. 3000000
+	Supervesor: Rp. 5000000
+	Manajer : 8000000
+	Direktur : 10.0000.000
+
+ 
+
+
+
